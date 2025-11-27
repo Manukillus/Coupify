@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, Search, TicketPercent } from "lucide-react";
+import { Menu, Search, TicketPercent, Settings as SettingsIcon } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,9 +32,9 @@ export default function SiteHeader() {
   const navLinks = [
     { href: "/home", label: "Home" },
     { href: "/categories", label: "Categories" },
-    { href: "/settings", label: "Settings" },
     { href: "/contact", label: "Contact" },
     { href: "/about", label: "About" },
+    { href: "/settings", label: "Settings" },
   ];
 
   return (
@@ -113,14 +113,17 @@ export default function SiteHeader() {
             </form>
           </div>
           <nav className="hidden md:flex items-center gap-2">
-            <Button variant="ghost" asChild className="text-foreground/60 hover:text-foreground/80">
-              <Link href="/settings">Settings</Link>
-            </Button>
              <Button variant="ghost" asChild className="text-foreground/60 hover:text-foreground/80">
               <Link href="/contact">Contact</Link>
             </Button>
             <Button variant="ghost" asChild className="text-foreground/60 hover:text-foreground/80">
               <Link href="/about">About</Link>
+            </Button>
+            <Button variant="ghost" asChild size="icon" className="text-foreground/60 hover:text-foreground/80">
+                <Link href="/settings">
+                    <SettingsIcon className="h-5 w-5" />
+                    <span className="sr-only">Settings</span>
+                </Link>
             </Button>
           </nav>
           <div className="flex items-center md:hidden">
