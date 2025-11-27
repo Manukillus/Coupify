@@ -275,8 +275,12 @@ const searchPromoCodes = ai.defineTool(
         ];
 
         // Filter promo codes based on the query.
+        const searchTerm = input.query.toLowerCase();
+        if (!searchTerm) {
+            return promoCodes;
+        }
+
         const filteredCodes = promoCodes.filter(code => {
-            const searchTerm = input.query.toLowerCase();
             return (
                 code.description.toLowerCase().includes(searchTerm) ||
                 code.category.toLowerCase().includes(searchTerm) ||
@@ -293,12 +297,11 @@ const prompt = ai.definePrompt({
   name: 'universalSearchPrompt',
   tools: [searchPromoCodes],
   input: {schema: UniversalSearchInputSchema},
-  output: {schema: UniversalSearchOutputSchema},
   prompt: `You are an AI assistant designed to find relevant promo codes for users.
 
   The user is searching for promo codes for: {{{query}}}
   
-  Use the searchPromoCodes tool to find relevant promo codes for the user's search query.  Return the results of the tool to the user.
+  Use the searchPromoCodes tool to find relevant promo codes for the user's search query.
   `, 
 });
 
@@ -309,7 +312,7 @@ const universalSearchFlow = ai.defineFlow(
     outputSchema: UniversalSearchOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    const results = await searchPromoCodes(input);
+    return { results };
   }
 );
