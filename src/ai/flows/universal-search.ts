@@ -45,7 +45,7 @@ const searchPromoCodes = ai.defineTool(
         outputSchema: z.array(PromoCodeSchema),
     },
     async (input) => {
-        // Dummy data for promo codes
+        // Dummy data for promo codes - expanded list
         const promoCodes = [
             {
                 code: 'LAPTOP15',
@@ -71,15 +71,87 @@ const searchPromoCodes = ai.defineTool(
                 category: 'Food',
                 validUntil: '2024-12-15',
             },
+            {
+                code: 'GADGETS10',
+                description: '10% off on all electronic gadgets',
+                discount: '10% off',
+                store: 'GadgetGalaxy',
+                category: 'Electronics',
+                validUntil: '2024-12-31',
+            },
+            {
+                code: 'STYLE25',
+                description: '25% off on designer clothing',
+                discount: '25% off',
+                store: 'StyleSavvy',
+                category: 'Fashion',
+                validUntil: '2024-11-15',
+            },
+            {
+                code: 'PIZZA50',
+                description: '50% off on your second pizza',
+                discount: '50% off',
+                store: 'PizzaPlanet',
+                category: 'Food',
+                validUntil: '2024-12-01',
+            },
+            {
+                code: 'HOME15',
+                description: '15% off on home decor',
+                discount: '15% off',
+                store: 'HomeGoods',
+                category: 'Home & Garden',
+                validUntil: '2024-12-31',
+            },
+            {
+                code: 'TRAVEL50',
+                description: '$50 off on flight bookings over $500',
+                discount: '$50 off',
+                store: 'FlyAway',
+                category: 'Travel',
+                validUntil: '2024-11-30',
+            },
+            {
+                code: 'BEAUTY10',
+                description: '10% off on cosmetics',
+                discount: '10% off',
+                store: 'BeautyBox',
+                category: 'Health & Beauty',
+                validUntil: '2024-12-20',
+            },
+            {
+                code: 'SPORTY5',
+                description: '5% off on sports equipment',
+                discount: '5% off',
+                store: 'SportsDirect',
+                category: 'Sports & Outdoors',
+                validUntil: '2024-12-10',
+            },
+            {
+                code: 'BOOKWORM',
+                description: 'Buy one get one free on selected books',
+                discount: 'BOGO',
+                store: 'ReadersDen',
+                category: 'Books & Media',
+                validUntil: '2024-11-25',
+            },
+            {
+                code: 'FREESHIP',
+                description: 'Free shipping on all orders',
+                discount: 'Free Shipping',
+                store: 'EveryStore',
+                category: 'General',
+                validUntil: '2024-12-31',
+            },
         ];
 
-        // Filter promo codes based on the query.  For demonstration purposes, perform a simple
-        // case-insensitive search on the description and category.
+        // Filter promo codes based on the query.
         const filteredCodes = promoCodes.filter(code => {
             const searchTerm = input.query.toLowerCase();
             return (
                 code.description.toLowerCase().includes(searchTerm) ||
-                code.category.toLowerCase().includes(searchTerm)
+                code.category.toLowerCase().includes(searchTerm) ||
+                code.store.toLowerCase().includes(searchTerm)
             );
         });
 
