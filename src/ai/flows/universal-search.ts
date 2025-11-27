@@ -476,6 +476,13 @@ const universalSearchFlow = ai.defineFlow(
     outputSchema: UniversalSearchOutputSchema,
   },
   async input => {
+    // If the query is empty, we don't need to call the AI.
+    // We can just return all the promo codes.
+    if (!input?.query) {
+        const results = await searchPromoCodes({ query: '' });
+        return { results: results || [] };
+    }
+    
     const llmResponse = await prompt(input);
     const toolResponse = llmResponse.toolRequest?.tool.output;
 
@@ -489,3 +496,5 @@ const universalSearchFlow = ai.defineFlow(
     return { results: results || [] };
   }
 );
+
+    
