@@ -12,6 +12,7 @@ export default function CategoriesPage() {
     'Health & Beauty',
     'Sports & Outdoors',
     'Books & Media',
+    'Shoes',
   ];
 
   return (

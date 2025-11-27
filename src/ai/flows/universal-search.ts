@@ -134,7 +134,7 @@ const searchPromoCodes = ai.defineTool(
                 description: '15% off on all footwear',
                 discount: '15% off',
                 store: 'StepUp',
-                category: 'Fashion',
+                category: 'Shoes',
                 validUntil: '2024-12-01',
             },
             {
