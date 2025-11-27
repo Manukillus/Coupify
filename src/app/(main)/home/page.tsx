@@ -35,7 +35,7 @@ function HomePageContent() {
         <SearchSection query={query} />
       ) : (
         <>
-          <div className="flex flex-col items-center justify-center text-center py-20 min-h-[calc(80vh-var(--header-height,4rem))]">
+          <div className="relative flex flex-col items-center justify-center text-center py-20 min-h-[calc(80vh-var(--header-height,4rem))] rounded-lg overflow-hidden bg-gradient-to-br from-card to-background">
             <h1 className="text-6xl md:text-8xl font-black text-primary font-headline animate-fade-in-up">
               Coupify
             </h1>
