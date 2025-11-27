@@ -8,8 +8,8 @@ import LandingAnimation from '@/components/landing-animation';
 
 export default function LandingPage() {
   const [animationComplete, setAnimationComplete] = useState(false);
-
   const [isClient, setIsClient] = useState(false);
+
   useEffect(() => {
     setIsClient(true);
   }, []);
@@ -18,7 +18,7 @@ export default function LandingPage() {
     <main className="flex flex-col items-center justify-center min-h-screen w-full overflow-hidden bg-background">
       {isClient && <LandingAnimation onAnimationComplete={() => setAnimationComplete(true)} />}
 
-      <div className={`transition-opacity duration-1000 ${animationComplete ? 'opacity-100' : 'opacity-0 -z-10'}`}>
+      <div className={`flex flex-col items-center justify-center text-center transition-opacity duration-1000 ${animationComplete ? 'opacity-100' : 'opacity-0'}`}>
         <div className="text-center flex flex-col items-center gap-6 p-4">
           <h1 className="text-4xl md:text-6xl font-black text-primary font-headline">
             Welcome to Coupify

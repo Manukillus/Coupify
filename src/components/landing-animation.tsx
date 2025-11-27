@@ -15,9 +15,9 @@ const LandingAnimation = ({ onAnimationComplete }: LandingAnimationProps) => {
     const startTimer = setTimeout(() => setStartAnimation(true), 100);
     const completeTimer = setTimeout(() => {
       onAnimationComplete();
-      const hideTimer = setTimeout(() => setHideAnimation(true), 1000);
+      const hideTimer = setTimeout(() => setHideAnimation(true), 1000); // Wait for fade out
       return () => clearTimeout(hideTimer);
-    }, 2000);
+    }, 2000); // 2-second animation
 
     return () => {
       clearTimeout(startTimer);
@@ -25,27 +25,24 @@ const LandingAnimation = ({ onAnimationComplete }: LandingAnimationProps) => {
     };
   }, [onAnimationComplete]);
 
-  if (hideAnimation) {
-    return null;
-  }
-  
   const text = "COUPIFY";
 
   return (
     <div
       className={cn(
-        "absolute inset-0 flex items-center justify-center transition-opacity duration-500",
-        hideAnimation ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        "absolute inset-0 flex items-center justify-center transition-opacity duration-1000",
+        !startAnimation ? 'opacity-100' : 'opacity-0',
+        hideAnimation ? 'z-[-1]' : 'z-10'
       )}
       style={{
         perspective: '1000px',
-        transitionDelay: hideAnimation ? '0s' : '1s',
       }}
     >
       <div
         className="relative font-headline text-7xl md:text-9xl font-black tracking-wider text-primary"
         style={{ transformStyle: 'preserve-3d' }}
       >
+        {/* Top half flipping up */}
         <div
           className={cn(
             "absolute inset-0 origin-bottom transition-transform duration-[1500ms] ease-[cubic-bezier(0.8,0,0.2,1)]",
@@ -58,6 +55,7 @@ const LandingAnimation = ({ onAnimationComplete }: LandingAnimationProps) => {
         >
           {text}
         </div>
+        {/* Bottom half flipping down */}
         <div
           className={cn(
             "absolute inset-0 origin-top transition-transform duration-[1500ms] ease-[cubic-bezier(0.8,0,0.2,1)]",
@@ -70,6 +68,7 @@ const LandingAnimation = ({ onAnimationComplete }: LandingAnimationProps) => {
         >
           {text}
         </div>
+        {/* Static background text for depth */}
          <div
           className={cn(
             "text-background/80 transition-opacity duration-1000",
