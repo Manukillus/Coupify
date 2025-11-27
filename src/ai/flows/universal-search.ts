@@ -481,12 +481,10 @@ const universalSearchFlow = ai.defineFlow(
     if (toolResponse) {
       return { results: toolResponse };
     }
-
+    
     // Handle cases where the tool might not be called, though the prompt encourages it.
     // We can call it manually as a fallback.
-    const results = await searchPromoCodes(input);
+    const results = await searchPromoCodes({ query: input?.query || '' });
     return { results };
   }
 );
-
-    
