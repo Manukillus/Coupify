@@ -32,9 +32,9 @@ export default function SiteHeader() {
   const navLinks = [
     { href: "/home", label: "Home" },
     { href: "/categories", label: "Categories" },
-    { href: "/about", label: "About" },
     { href: "/settings", label: "Settings" },
     { href: "/contact", label: "Contact" },
+    { href: "/about", label: "About" },
   ];
 
   return (
@@ -60,14 +60,6 @@ export default function SiteHeader() {
               }`}
             >
               Categories
-            </Link>
-            <Link
-              href="/about"
-              className={`transition-colors hover:text-foreground/80 ${
-                pathname === "/about" ? "text-foreground" : "text-foreground/60"
-              }`}
-            >
-              About
             </Link>
           </nav>
         </div>
@@ -126,6 +118,9 @@ export default function SiteHeader() {
             </Button>
              <Button variant="ghost" asChild className="text-foreground/60 hover:text-foreground/80">
               <Link href="/contact">Contact</Link>
+            </Button>
+            <Button variant="ghost" asChild className="text-foreground/60 hover:text-foreground/80">
+              <Link href="/about">About</Link>
             </Button>
           </nav>
           <div className="flex items-center md:hidden">
