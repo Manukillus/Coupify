@@ -96,6 +96,14 @@ const searchPromoCodes = ai.defineTool(
                 category: 'Electronics',
                 validUntil: '2024-12-25',
             },
+            {
+                code: 'PHONE25',
+                description: '$25 off new smartphones',
+                discount: '$25 off',
+                store: 'GadgetGalaxy',
+                category: 'Electronics',
+                validUntil: '2024-12-31',
+            },
             // Fashion
             {
                 code: 'FASHION20',
@@ -144,6 +152,14 @@ const searchPromoCodes = ai.defineTool(
                 store: 'FashionHub',
                 category: 'Fashion',
                 validUntil: '2024-12-31',
+            },
+            {
+                code: 'KIDS20',
+                description: '20% off on kids apparel',
+                discount: '20% off',
+                store: 'LittleSprouts',
+                category: 'Fashion',
+                validUntil: '2024-11-30',
             },
             // Food
             {
@@ -194,6 +210,14 @@ const searchPromoCodes = ai.defineTool(
                 category: 'Food',
                 validUntil: '2024-11-25',
             },
+            {
+                code: 'GROCERY15',
+                description: '15% off on grocery orders over $50',
+                discount: '15% off',
+                store: 'FreshMart',
+                category: 'Food',
+                validUntil: '2024-12-31',
+            },
             // Home & Garden
             {
                 code: 'HOME15',
@@ -219,6 +243,22 @@ const searchPromoCodes = ai.defineTool(
                 category: 'Home & Garden',
                 validUntil: '2024-11-30',
             },
+            {
+                code: 'DIY10',
+                description: '10% off on all DIY tools',
+                discount: '10% off',
+                store: 'BuildIt',
+                category: 'Home & Garden',
+                validUntil: '2024-12-20',
+            },
+            {
+                code: 'CLEAN5',
+                description: '5% off on cleaning supplies',
+                discount: '5% off',
+                store: 'SparkleClean',
+                category: 'Home & Garden',
+                validUntil: '2024-12-31',
+            },
              // Travel
             {
                 code: 'TRAVEL50',
@@ -236,6 +276,22 @@ const searchPromoCodes = ai.defineTool(
                 category: 'Travel',
                 validUntil: '2024-12-20',
             },
+            {
+                code: 'GETAWAY10',
+                description: '10% off on vacation packages',
+                discount: '10% off',
+                store: 'DreamVacations',
+                category: 'Travel',
+                validUntil: '2025-01-15',
+            },
+            {
+                code: 'ROADTRIP',
+                description: '15% off on car rentals',
+                discount: '15% off',
+                store: 'DriveNow',
+                category: 'Travel',
+                validUntil: '2024-12-25',
+            },
             // Health & Beauty
             {
                 code: 'BEAUTY10',
@@ -244,6 +300,30 @@ const searchPromoCodes = ai.defineTool(
                 store: 'BeautyBox',
                 category: 'Health & Beauty',
                 validUntil: '2024-12-20',
+            },
+            {
+                code: 'SKINCARE15',
+                description: '15% off on skincare products',
+                discount: '15% off',
+                store: 'GlowUp',
+                category: 'Health & Beauty',
+                validUntil: '2024-11-30',
+            },
+            {
+                code: 'HEALTHY5',
+                description: '5% off on vitamins and supplements',
+                discount: '5% off',
+                store: 'Vitality',
+                category: 'Health & Beauty',
+                validUntil: '2025-01-31',
+            },
+            {
+                code: 'FRAGRANCE20',
+                description: '20% off on select perfumes',
+                discount: '20% off',
+                store: 'ScentSational',
+                category: 'Health & Beauty',
+                validUntil: '2024-12-10',
             },
              // Sports & Outdoors
             {
@@ -254,6 +334,30 @@ const searchPromoCodes = ai.defineTool(
                 category: 'Sports & Outdoors',
                 validUntil: '2024-12-10',
             },
+            {
+                code: 'OUTDOOR10',
+                description: '10% off on camping gear',
+                discount: '10% off',
+                store: 'AdventurePro',
+                category: 'Sports & Outdoors',
+                validUntil: '2025-04-30',
+            },
+            {
+                code: 'FITNESS20',
+                description: '20% off on gym memberships',
+                discount: '20% off',
+                store: 'FitLife',
+                category: 'Sports & Outdoors',
+                validUntil: '2025-01-01',
+            },
+            {
+                code: 'BIKE15',
+                description: '15% off on all bicycles',
+                discount: '15% off',
+                store: 'CycleWorld',
+                category: 'Sports & Outdoors',
+                validUntil: '2024-12-15',
+            },
             // Books & Media
             {
                 code: 'BOOKWORM',
@@ -263,12 +367,70 @@ const searchPromoCodes = ai.defineTool(
                 category: 'Books & Media',
                 validUntil: '2024-11-25',
             },
+            {
+                code: 'EBOOK10',
+                description: '10% off on all ebooks',
+                discount: '10% off',
+                store: 'DigitalReads',
+                category: 'Books & Media',
+                validUntil: '2024-12-31',
+            },
+            {
+                code: 'MOVIE25',
+                description: '25% off on movie tickets',
+                discount: '25% off',
+                store: 'Cineplex',
+                category: 'Books & Media',
+                validUntil: '2024-12-20',
+            },
+             // Automotive
+            {
+                code: 'AUTO10',
+                description: '10% off on car parts',
+                discount: '10% off',
+                store: 'AutoZone',
+                category: 'Automotive',
+                validUntil: '2024-12-31',
+            },
+            {
+                code: 'TIRES20',
+                description: '20% off on a set of 4 tires',
+                discount: '20% off',
+                store: 'TireEmporium',
+                category: 'Automotive',
+                validUntil: '2024-11-30',
+            },
+            // Pets
+            {
+                code: 'PETS15',
+                description: '15% off on pet food',
+                discount: '15% off',
+                store: 'PetParadise',
+                category: 'Pets',
+                validUntil: '2024-12-31',
+            },
+            {
+                code: 'TOYS10',
+                description: '10% off on pet toys',
+                discount: '10% off',
+                store: 'PawsNPlay',
+                category: 'Pets',
+                validUntil: '2024-12-15',
+            },
             // General
             {
                 code: 'FREESHIP',
                 description: 'Free shipping on all orders',
                 discount: 'Free Shipping',
                 store: 'EveryStore',
+                category: 'General',
+                validUntil: '2024-12-31',
+            },
+            {
+                code: 'WELCOME10',
+                description: '10% off your first order',
+                discount: '10% off',
+                store: 'ManyStores',
                 category: 'General',
                 validUntil: '2024-12-31',
             },
