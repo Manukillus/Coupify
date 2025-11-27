@@ -3,7 +3,7 @@
 import { Suspense } from 'react';
 import { SearchSection } from "@/components/search-section";
 import { useSearchParams } from "next/navigation";
-import { Search, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { PromoCard } from '@/components/promo-card';
 import { universalSearch, UniversalSearchOutput } from '@/ai/flows/universal-search';
 import React from 'react';
@@ -40,25 +40,24 @@ function HomePageContent() {
               Coupify
             </h1>
             <p className="max-w-2xl mt-4 text-lg text-muted-foreground animate-fade-in-up animation-delay-300">
-              Your AI-powered companion for discovering the best promo codes and deals across the web.
-              Start by searching above.
+              Unlock commerce. Unchain your wallet.
             </p>
             <div className="mt-12 animate-bounce">
               <ChevronDown className="h-8 w-8 text-muted-foreground" />
             </div>
           </div>
           <div id="trending" className="py-16">
-            <div className="mb-8 text-center">
+            <div className="mb-8 text-center animate-fade-in-up">
               <h2 className="text-3xl font-bold tracking-tight font-headline">Trending Coupons</h2>
               <p className="text-muted-foreground">The hottest deals available right now.</p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-in-up animation-delay-200">
               {trendingCoupons?.results.map((code, index) => (
                 <PromoCard key={`${code.code}-${index}`} {...code} />
               ))}
             </div>
           </div>
-          <div className="py-16">
+          <div className="py-16 animate-fade-in-up animation-delay-500">
             <NewsletterSignUp />
           </div>
         </>

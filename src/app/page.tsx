@@ -30,7 +30,7 @@ export default function LandingPage() {
                 Welcome to Coupify
               </h1>
               <p className="max-w-xl md:text-lg text-muted-foreground">
-                Your ultimate destination for finding and applying the best promo codes automatically. Save money on every purchase with just one click.
+                Unlock commerce. Unchain your wallet.
               </p>
               <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-base mt-4">
                 <Link href="/home">
