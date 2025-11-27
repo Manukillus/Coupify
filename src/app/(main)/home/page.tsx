@@ -7,6 +7,7 @@ import { Search, ChevronDown } from 'lucide-react';
 import { PromoCard } from '@/components/promo-card';
 import { universalSearch, UniversalSearchOutput } from '@/ai/flows/universal-search';
 import React from 'react';
+import { NewsletterSignUp } from '@/components/newsletter-signup';
 
 function HomePageContent() {
   const searchParams = useSearchParams();
@@ -56,6 +57,9 @@ function HomePageContent() {
                 <PromoCard key={`${code.code}-${index}`} {...code} />
               ))}
             </div>
+          </div>
+          <div className="py-16">
+            <NewsletterSignUp />
           </div>
         </>
       )}
