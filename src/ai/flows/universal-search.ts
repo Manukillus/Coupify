@@ -47,6 +47,7 @@ const searchPromoCodes = ai.defineTool(
     async (input) => {
         // Dummy data for promo codes - expanded list
         const promoCodes = [
+            // Electronics
             {
                 code: 'LAPTOP15',
                 description: '15% off on all laptops',
@@ -54,22 +55,6 @@ const searchPromoCodes = ai.defineTool(
                 store: 'TechStore',
                 category: 'Electronics',
                 validUntil: '2024-12-31',
-            },
-            {
-                code: 'FASHION20',
-                description: '20% off on fashion items',
-                discount: '20% off',
-                store: 'FashionHub',
-                category: 'Fashion',
-                validUntil: '2024-11-30',
-            },
-            {
-                code: 'FOOD10',
-                description: '10% off on food orders',
-                discount: '10% off',
-                store: 'FoodieDelight',
-                category: 'Food',
-                validUntil: '2024-12-15',
             },
             {
                 code: 'GADGETS10',
@@ -80,12 +65,94 @@ const searchPromoCodes = ai.defineTool(
                 validUntil: '2024-12-31',
             },
             {
+                code: 'TECHDEAL20',
+                description: '20% off on select tech items',
+                discount: '20% off',
+                store: 'TechStore',
+                category: 'Electronics',
+                validUntil: '2024-11-30',
+            },
+            {
+                code: 'AUDIO5',
+                description: '5% off on headphones and speakers',
+                discount: '5% off',
+                store: 'SoundWave',
+                category: 'Electronics',
+                validUntil: '2024-12-15',
+            },
+            {
+                code: 'SMART10',
+                description: '10% off on smart home devices',
+                discount: '10% off',
+                store: 'HomeSmart',
+                category: 'Electronics',
+                validUntil: '2025-01-10',
+            },
+            {
+                code: 'GAMER2024',
+                description: 'Special discount on gaming accessories',
+                discount: '$25 off',
+                store: 'GameOn',
+                category: 'Electronics',
+                validUntil: '2024-12-25',
+            },
+            // Fashion
+            {
+                code: 'FASHION20',
+                description: '20% off on fashion items',
+                discount: '20% off',
+                store: 'FashionHub',
+                category: 'Fashion',
+                validUntil: '2024-11-30',
+            },
+            {
                 code: 'STYLE25',
                 description: '25% off on designer clothing',
                 discount: '25% off',
                 store: 'StyleSavvy',
                 category: 'Fashion',
                 validUntil: '2024-11-15',
+            },
+            {
+                code: 'WINTERWEAR',
+                description: '30% off on winter collection',
+                discount: '30% off',
+                store: 'CozyThreads',
+                category: 'Fashion',
+                validUntil: '2025-02-01',
+            },
+            {
+                code: 'SHOES15',
+                description: '15% off on all footwear',
+                discount: '15% off',
+                store: 'StepUp',
+                category: 'Fashion',
+                validUntil: '2024-12-01',
+            },
+            {
+                code: 'ACCESSORIZE',
+                description: 'Buy 2 get 1 free on accessories',
+                discount: 'B2G1',
+                store: 'GlamUp',
+                category: 'Fashion',
+                validUntil: '2024-11-20',
+            },
+            {
+                code: 'NEWLOOK10',
+                description: '10% off for new customers',
+                discount: '10% off',
+                store: 'FashionHub',
+                category: 'Fashion',
+                validUntil: '2024-12-31',
+            },
+            // Food
+            {
+                code: 'FOOD10',
+                description: '10% off on food orders',
+                discount: '10% off',
+                store: 'FoodieDelight',
+                category: 'Food',
+                validUntil: '2024-12-15',
             },
             {
                 code: 'PIZZA50',
@@ -96,6 +163,39 @@ const searchPromoCodes = ai.defineTool(
                 validUntil: '2024-12-01',
             },
             {
+                code: 'TASTYBITES',
+                description: '$5 off on orders over $25',
+                discount: '$5 off',
+                store: 'YumYum',
+                category: 'Food',
+                validUntil: '2024-11-22',
+            },
+            {
+                code: 'FREEDELIVERY',
+                description: 'Free delivery on all orders',
+                discount: 'Free Delivery',
+                store: 'QuickEats',
+                category: 'Food',
+                validUntil: '2024-12-31',
+            },
+            {
+                code: 'LUNCHDEAL',
+                description: '20% off on lunch menu',
+                discount: '20% off',
+                store: 'FoodieDelight',
+                category: 'Food',
+                validUntil: '2024-12-10',
+            },
+            {
+                code: 'SWEETREAT',
+                description: 'Free dessert with any main course',
+                discount: 'Free Dessert',
+                store: 'SweetTooth',
+                category: 'Food',
+                validUntil: '2024-11-25',
+            },
+            // Home & Garden
+            {
                 code: 'HOME15',
                 description: '15% off on home decor',
                 discount: '15% off',
@@ -103,6 +203,23 @@ const searchPromoCodes = ai.defineTool(
                 category: 'Home & Garden',
                 validUntil: '2024-12-31',
             },
+            {
+                code: 'GARDEN10',
+                description: '10% off on garden supplies',
+                discount: '10% off',
+                store: 'GreenThumb',
+                category: 'Home & Garden',
+                validUntil: '2025-03-31',
+            },
+            {
+                code: 'FURNITURE20',
+                description: '20% off on selected furniture',
+                discount: '20% off',
+                store: 'ComfyHome',
+                category: 'Home & Garden',
+                validUntil: '2024-11-30',
+            },
+             // Travel
             {
                 code: 'TRAVEL50',
                 description: '$50 off on flight bookings over $500',
@@ -112,6 +229,15 @@ const searchPromoCodes = ai.defineTool(
                 validUntil: '2024-11-30',
             },
             {
+                code: 'HOTEL20',
+                description: '20% off on hotel stays',
+                discount: '20% off',
+                store: 'StayEasy',
+                category: 'Travel',
+                validUntil: '2024-12-20',
+            },
+            // Health & Beauty
+            {
                 code: 'BEAUTY10',
                 description: '10% off on cosmetics',
                 discount: '10% off',
@@ -119,6 +245,7 @@ const searchPromoCodes = ai.defineTool(
                 category: 'Health & Beauty',
                 validUntil: '2024-12-20',
             },
+             // Sports & Outdoors
             {
                 code: 'SPORTY5',
                 description: '5% off on sports equipment',
@@ -127,6 +254,7 @@ const searchPromoCodes = ai.defineTool(
                 category: 'Sports & Outdoors',
                 validUntil: '2024-12-10',
             },
+            // Books & Media
             {
                 code: 'BOOKWORM',
                 description: 'Buy one get one free on selected books',
@@ -135,6 +263,7 @@ const searchPromoCodes = ai.defineTool(
                 category: 'Books & Media',
                 validUntil: '2024-11-25',
             },
+            // General
             {
                 code: 'FREESHIP',
                 description: 'Free shipping on all orders',
