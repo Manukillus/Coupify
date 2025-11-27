@@ -3,7 +3,7 @@ import { TicketPercent, Zap, ShieldCheck } from 'lucide-react';
 export default function AboutPage() {
   return (
     <div className="container mx-auto max-w-4xl py-12 px-4">
-      <div className="text-center mb-12">
+      <div className="text-center mb-12 animate-fade-in-up">
         <h1 className="text-4xl md:text-5xl font-extrabold text-primary mb-4 font-headline">
           About Coupify
         </h1>
@@ -13,7 +13,7 @@ export default function AboutPage() {
       </div>
 
       <div className="space-y-16">
-        <div className="flex flex-col md:flex-row items-center gap-8">
+        <div className="flex flex-col md:flex-row items-center gap-8 animate-fade-in-up animation-delay-200">
           <div className="flex-1">
             <h2 className="text-3xl font-bold mb-3 font-headline">Our Mission</h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -25,7 +25,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row-reverse items-center gap-8">
+        <div className="flex flex-col md:flex-row-reverse items-center gap-8 animate-fade-in-up animation-delay-300">
           <div className="flex-1">
             <h2 className="text-3xl font-bold mb-3 font-headline">How It Works</h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -37,7 +37,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row items-center gap-8">
+        <div className="flex flex-col md:flex-row items-center gap-8 animate-fade-in-up animation-delay-500">
           <div className="flex-1">
             <h2 className="text-3xl font-bold mb-3 font-headline">Your Savings, Secured</h2>
             <p className="text-muted-foreground leading-relaxed">

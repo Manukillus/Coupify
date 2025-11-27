@@ -15,11 +15,11 @@ export default function ContactPage() {
 
   return (
     <div className="container max-w-2xl py-12">
-      <div className="mb-8 text-center">
+      <div className="mb-8 text-center animate-fade-in-up">
         <h1 className="text-3xl font-bold tracking-tight font-headline">Contact Us</h1>
         <p className="text-muted-foreground">We'd love to hear from you. Drop us a message.</p>
       </div>
-      <Card>
+      <Card className="animate-fade-in-up animation-delay-200">
         <CardHeader>
           <CardTitle>Send a Message</CardTitle>
           <CardDescription>Fill out the form below and we'll get back to you as soon as possible.</CardDescription>

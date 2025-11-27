@@ -24,13 +24,13 @@ export default function SettingsPage() {
 
   return (
     <div className="container max-w-2xl py-12">
-      <div className="mb-8">
+      <div className="mb-8 animate-fade-in-up">
         <h1 className="text-3xl font-bold tracking-tight font-headline">Settings</h1>
         <p className="text-muted-foreground">Manage your account and app preferences.</p>
       </div>
       
       <div className="space-y-8">
-        <Card>
+        <Card className="animate-fade-in-up animation-delay-200">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <User className="h-5 w-5" />
@@ -52,7 +52,7 @@ export default function SettingsPage() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="animate-fade-in-up animation-delay-300">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               {theme === 'dark' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
@@ -78,7 +78,7 @@ export default function SettingsPage() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="animate-fade-in-up animation-delay-500">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Bell className="h-5 w-5" />
