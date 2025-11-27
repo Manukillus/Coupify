@@ -459,11 +459,12 @@ const prompt = ai.definePrompt({
   name: 'universalSearchPrompt',
   tools: [searchPromoCodes],
   input: {schema: UniversalSearchInputSchema},
+  output: {schema: UniversalSearchOutputSchema},
   prompt: `You are an AI assistant designed to find relevant promo codes for users.
 
   The user is searching for promo codes for: {{{query}}}
   
-  Use the searchPromoCodes tool to find relevant promo codes for the user's search query.
+  Use the searchPromoCodes tool to find relevant promo codes for the user's search query. Then, return the results.
   `, 
 });
 
@@ -474,7 +475,18 @@ const universalSearchFlow = ai.defineFlow(
     outputSchema: UniversalSearchOutputSchema,
   },
   async input => {
+    const llmResponse = await prompt(input);
+    const toolResponse = llmResponse.toolRequest?.tool.output;
+
+    if (toolResponse) {
+      return { results: toolResponse };
+    }
+
+    // Handle cases where the tool might not be called, though the prompt encourages it.
+    // We can call it manually as a fallback.
     const results = await searchPromoCodes(input);
     return { results };
   }
 );
+
+    
