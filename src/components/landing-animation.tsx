@@ -36,6 +36,10 @@ const LandingAnimation = ({ onAnimationComplete }: LandingAnimationProps) => {
     };
   }, [onAnimationComplete]);
 
+  if (hideAnimation) {
+    return null;
+  }
+
   const text = "COUPIFY";
 
   return (
@@ -43,7 +47,6 @@ const LandingAnimation = ({ onAnimationComplete }: LandingAnimationProps) => {
       className={cn(
         "absolute inset-0 flex items-center justify-center bg-background z-50 transition-opacity duration-500",
         splitAnimation ? 'opacity-0' : 'opacity-100',
-        hideAnimation ? 'z-[-1]' : 'z-50'
       )}
     >
       <div className={cn(
