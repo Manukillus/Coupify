@@ -31,8 +31,8 @@ export default function SiteHeader() {
 
   const navLinks = [
     { href: "/home", label: "Home" },
-    { href: "/about", label: "About" },
     { href: "/categories", label: "Categories" },
+    { href: "/about", label: "About" },
     { href: "/settings", label: "Settings" },
     { href: "/contact", label: "Contact" },
   ];
@@ -54,20 +54,20 @@ export default function SiteHeader() {
               Home
             </Link>
             <Link
-              href="/about"
-              className={`transition-colors hover:text-foreground/80 ${
-                pathname === "/about" ? "text-foreground" : "text-foreground/60"
-              }`}
-            >
-              About
-            </Link>
-             <Link
               href="/categories"
               className={`transition-colors hover:text-foreground/80 ${
                 pathname === "/categories" ? "text-foreground" : "text-foreground/60"
               }`}
             >
               Categories
+            </Link>
+            <Link
+              href="/about"
+              className={`transition-colors hover:text-foreground/80 ${
+                pathname === "/about" ? "text-foreground" : "text-foreground/60"
+              }`}
+            >
+              About
             </Link>
           </nav>
         </div>
